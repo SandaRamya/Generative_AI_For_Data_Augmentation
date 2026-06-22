@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+<h1>🧠Generative AI for Data Augmentaion in Healthcare Imaging-Brain Tumor Detection</h1>
+
+<nav>
+<a href="/">🏠Home</a>
+<a href="/login">🔐Login</a>
+</nav>
+
+</header>
+
+<div class="main-container">
+<div class="form-box">
+
+<h2>🔐 User Login</h2>
+
+{% if message %}
+<div class="message-box">
+{{ message }}
+</div>
+{% endif %}
+
+<form method="POST" action="/login">
+
+<input type="email" name="email" placeholder="Email ID" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<p>
+<a href="/forgot_password" style="color:red;">Forgot Password?</a>
+</p>
+
+<p>
+Don't have an account?
+<a href="{{ url_for('register') }}" style="color:purple;">Register here</a>
+</p>
+
+<button class="btn">Login</button>
+
+</form>
+
+</div>
+</div>
+
+<footer>
+<p class="footer-text">
+Major Project | Generative AI for Healthcare Imaging
+</p>
+</footer>
+
+</body>
+</html>

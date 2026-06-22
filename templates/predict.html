@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+/* Optional small styling for preview */
+#preview {
+    display: none;
+    width: 220px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+}
+
+#fileName {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🧠Generative AI for Data Augmentaion in Healthcare Imaging-Brain Tumor Detection</h1>
+
+    <nav>
+        <a href="/predict">🏠Home</a>
+        <a href="/history">🕒History</a>
+        <a href="/profile">👤Profile</a>
+        <a href="/">👋Logout</a>
+    </nav>
+</header>
+
+<!-- MAIN CONTAINER -->
+<div class="main-container">
+
+    <!-- FORM BOX -->
+    <div class="form-box">
+        <h2>Upload MRI Scan</h2>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="image" id="imageInput" required onchange="previewImage(event)">
+
+            <!-- File Name -->
+            <p id="fileName"></p>
+
+            <!-- Image Preview -->
+            <img id="preview" src="" alt="Image Preview">
+
+            <br><br>
+            <button class="btn">Predict Tumor</button>
+
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <p class="footer-text">
+        Major Project | Generative AI for Healthcare Imaging
+    </p>
+</footer>
+
+<!-- JavaScript for Image Preview -->
+<script>
+function previewImage(event) {
+    const file = event.target.files[0];
+
+    if (file) {
+        // Show file name
+        document.getElementById("fileName").innerText = "Selected File: " + file.name;
+
+        // Preview image
+        const reader = new FileReader();
+        reader.onload = function() {
+            const img = document.getElementById("preview");
+            img.src = reader.result;
+            img.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
+
+</body>
+</html>

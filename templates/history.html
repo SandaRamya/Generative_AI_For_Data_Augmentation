@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prediction History</title>
+
+<style>
+
+/* 🔹 BODY */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f2f4f8;
+}
+
+/* 🔹 NAVBAR */
+.navbar{
+    background:#007bff;
+    padding:12px;
+    text-align:center;
+}
+
+.navbar h1{
+    color:white;
+    margin-bottom:8px;
+}
+
+.navbar a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    text-decoration:underline;
+}
+
+/* 🔹 MAIN CONTAINER */
+.main-container{
+    width:85%;
+    margin:auto;
+    margin-top:40px;
+}
+
+/* 🔹 HISTORY BOX */
+.history-box{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+.history-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* 🔹 TABLE */
+.history-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* 🔹 TABLE HEADER */
+.history-table th{
+    background:#1e5bb8;
+    color:white;
+    padding:12px;
+}
+
+/* 🔹 TABLE DATA */
+.history-table td{
+    text-align:center;
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+/* 🔹 ALTERNATE ROW */
+.history-table tr:nth-child(even){
+    background:#f4f6f9;
+}
+
+/* 🔹 HISTORY IMAGES */
+.history-img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:8px;
+    border:2px solid #ddd;
+    cursor:zoom-in;
+    transition:transform 0.3s;
+}
+
+.history-img:hover{
+    transform:scale(1.2);
+}
+
+/* 🔹 RESULT TEXT */
+.result-text{
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+/* 🔹 CONFIDENCE TEXT */
+.confidence-text{
+    font-weight:bold;
+    color:#28a745;
+}
+
+.history-img{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.history-table td{
+    text-align:center;
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    vertical-align:middle;
+}
+
+.history-table img{
+    max-width:100px;
+    max-height:100px;
+}
+
+/* 🔹 FOOTER */
+footer{
+    margin-top:40px;
+    text-align:center;
+    padding:15px;
+    background:#333;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="navbar">
+
+<h1>🧠 Generative AI for Data Augmentation in Healthcare Imaging</h1>
+<a href="/result">🏠Home</a>
+<a href="/predict">📊Predict</a>
+<a href="/history">🕒History</a>
+<a href="/logout">👋Logout</a>
+
+</div>
+
+<!-- 🔹 MAIN SECTION -->
+<div class="main-container">
+
+<div class="history-box">
+
+<h2>📜 Prediction History</h2>
+<table class="history-table">
+
+<tr>
+<th>Registered mail</th>
+<th>Original Image</th>
+<th>Enhanced Image</th>
+<th>Result</th>
+<th>Confidence</th>
+</tr>
+
+{% if data %}
+
+{% for row in data %}
+
+<tr>
+<td>{{ row['username'] }}</td>
+<td>
+<img src="{{ url_for('static', filename='uploads/' + row['image_name']) }}" class="history-img">
+</td>
+
+<td>
+<img src="{{ url_for('static', filename='enhanced/' + 'enhanced_' + row['image_name']) }}" class="history-img">
+</td>
+
+<td>{{ row['tumor_type'] }}</td>
+
+<td>{{ row['confidence'] }}%</td>
+
+</tr>
+
+{% endfor %}
+
+{% else %}
+
+<tr>
+<td colspan="4">No Prediction History Available</td>
+</tr>
+
+{% endif %}
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Major Project | Generative AI for Healthcare Imaging</p>
+
+</footer>
+
+</body>
+</html>

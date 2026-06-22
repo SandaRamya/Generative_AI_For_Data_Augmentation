@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+
+
+<style>
+
+/* 🔹 NAVBAR */
+.navbar {
+    background-color: #007bff;
+    padding: 12px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 🔹 MAIN LAYOUT */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+/* 🔹 LEFT CONTENT */
+.result-content {
+    max-width: 300px;
+}
+
+/* 🔹 IMAGE CONTAINER */
+.image-container {
+    display: flex;
+    gap: 30px;
+}
+
+/* 🔹 IMAGE BOX */
+.image-box {
+    text-align: center;
+}
+
+/* 🔹 IMAGE STYLE */
+.image-box img {
+    width: 250px;
+    border-radius: 10px;
+    cursor: zoom-in;
+    transition: transform 0.3s;
+}
+
+/* Hover Zoom */
+.image-box img:hover {
+    transform: scale(1.3);
+    z-index: 2;
+}
+
+/* 🔹 BUTTON SECTION */
+.button-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 10px 15px;
+    margin: 10px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* 🔹 FULLSCREEN MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 80px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 60%;
+}
+
+.close {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="navbar">
+    <h1 style="color: white;">
+🧠 Generative AI for Data Augmentation in Healthcare Imaging
+</h1>
+
+    <a href="/predict">📊Predict</a>
+    <a href="/history">🕒History</a>
+    <a href="/logout">👋Logout</a>
+</div>
+
+<!-- 🔹 MAIN SECTION -->
+<div class="main-container">
+
+    <!-- LEFT TEXT -->
+    <div class="result-content">
+        <h2>Prediction Result</h2>
+
+        <h3>{{ prediction }}</h3>
+        <h4>Confidence: {{ confidence }}%</h4>
+
+        <p><b>Click image to zoom</b></p>
+    </div>
+
+    <!-- RIGHT IMAGES -->
+    <div class="image-container">
+
+        <div class="image-box">
+            <h4>Original Image</h4>
+            <img src="{{ url_for('uploaded_file', filename=original_image) }}" class="zoom-img">
+        </div>
+
+        <div class="image-box">
+            <h4>Enhanced Image</h4>
+            <img src="{{ url_for('enhanced_file', filename=enhanced_image) }}" class="zoom-img">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 🔹 BUTTONS -->
+<div class="button-section">
+
+    <a href="/download-report/{{ original_image }}/{{ enhanced_image }}/{{ prediction }}/{{ confidence }}">
+        <button class="btn">📄 Download Report</button>
+    </a>
+
+    <a href="/predict">
+        <button class="btn">🔄 Predict Another</button>
+    </a>
+
+    <a href="/history">
+        <button class="btn">📜 View History</button>
+    </a>
+
+</div>
+
+<!-- 🔹 ZOOM MODAL -->
+<div id="zoomModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="zoomedImg">
+</div>
+
+<!-- 🔹 SCRIPT -->
+<script>
+const images = document.querySelectorAll(".zoom-img");
+const modal = document.getElementById("zoomModal");
+const modalImg = document.getElementById("zoomedImg");
+const close = document.querySelector(".close");
+
+images.forEach(img => {
+    img.onclick = function() {
+        modal.style.display = "block";
+        modalImg.src = this.src;
+    }
+});
+
+close.onclick = function() {
+    modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>

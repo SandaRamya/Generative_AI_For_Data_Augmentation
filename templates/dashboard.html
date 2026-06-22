@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<!-- 🔥 Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* 🌌 BODY */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f2027;
+    color: white;
+}
+
+/* 🌗 LIGHT MODE */
+body.light {
+    background: #f4f6f9;
+    color: black;
+}
+
+/* 📊 LAYOUT */
+.layout {
+    display: flex;
+}
+
+/* 📊 SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #111;
+    padding: 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    color: #00e5ff;
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: #00e5ff;
+    color: black;
+}
+
+/* 📦 MAIN CONTENT */
+.main-content {
+    margin-left: 240px;
+    width: 100%;
+}
+
+/* HEADER */
+header {
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    text-align: center;
+}
+
+/* DASHBOARD BOX */
+.dashboard-box {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+}
+
+/* SECTION */
+.section-box {
+    margin-top: 30px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #00e5ff;
+    color: black;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #444;
+}
+
+/* ACTIONS */
+.actions a {
+    margin: 5px;
+    text-decoration: none;
+}
+
+/* 🌗 TOGGLE BUTTON */
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #00e5ff;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* CHART GRID */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.chart-box {
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+/* IMAGES */
+.chart-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+/* CANVAS */
+canvas {
+    width: 100% !important;
+    height: 250px !important;
+}
+canvas {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" onclick="toggleTheme()">🌙</button>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <h2>🧠 Admin</h2>
+    
+    <a href="/admin">👋 Logout</a>
+</aside>
+
+<div class="main-content">
+
+<header>
+    <h1>Brain Tumor Detection - Admin Dashboard</h1>
+</header>
+
+<div class="dashboard-box">
+
+<h2 style="text-align:center;">Admin Dashboard</h2>
+
+<h3 style="text-align:center;">
+    Total Users: <span id="counter">{{ total }}</span>
+</h3>
+
+<!-- USERS TABLE -->
+<div class="section-box">
+<table>
+<tr>
+<th>ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Address</th><th>Actions</th>
+</tr>
+
+{% for user in users %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{user.full_name}}</td>
+<td>{{ user.email }}</td>
+<td>{{ user.mobile }}</td>
+<td>{{ user.address }}</td>
+
+<td class="actions">
+<a href="/delete-user/{{ user.id }}">Delete 🗑️</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<!-- STATIC CHARTS -->
+<div class="section-box">
+<h3 style="text-align:center;">Model Charts</h3>
+
+<div class="charts-container">
+<div class="chart-box"><img src="/static/charts/accuracy.png"></div>
+<div class="chart-box"><img src="/static/charts/loss.png"></div>
+<div class="chart-box"><img src="/static/charts/confusion_matrix.png"></div>
+<div class="chart-box"><img src="/static/charts/prediction_bar.png"></div>
+<div class="chart-box"><img src="/static/charts/tumor_pie.png"></div>
+</div>
+</div>
+
+<!-- 🔥 LIVE CHARTS -->
+<div class="section-box">
+
+<h3 style="text-align:center;">📊 Live Analytics</h3>
+
+<h4>Total Predictions: {{ counts | sum }}</h4>
+
+<div class="charts-container">
+
+<div class="chart-box">
+<h4>Distribution</h4>
+<canvas id="pieChart"></canvas>
+</div>
+
+<div class="chart-box">
+<h4>Counts</h4>
+<canvas id="barChart"></canvas>
+</div>
+
+<div class="chart-box">
+<h4>Trend</h4>
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- 🔹 PASS DATA SAFELY (NO RED LINES) -->
+<script id="chart-data" type="application/json">
+{
+    "labels": {{ labels | tojson }},
+    "counts": {{ counts | tojson }},
+    "dates": {{ dates | tojson }},
+    "values": {{ values | tojson }}
+}
+</script>
+
+<!-- 🔹 CHART SCRIPT -->
+<script>
+
+const chartData = JSON.parse(document.getElementById("chart-data").textContent);
+
+// ✅ Extract data
+const labels = chartData.labels || [];
+const counts = chartData.counts || [];
+const dates = chartData.dates || [];
+const values = chartData.values || [];
+
+/* COMMON OPTIONS */
+const commonOptions = {
+    responsive: true,
+    plugins: {
+        legend: {
+            labels: {
+                color: "white",
+                font: { size: 14 }
+            }
+        }
+    },
+    scales: {
+        x: {
+            ticks: { color: "white" },
+            grid: { color: "rgba(255,255,255,0.1)" }
+        },
+        y: {
+            ticks: { color: "white" },
+            grid: { color: "rgba(255,255,255,0.1)" }
+        }
+    }
+};
+
+/* 🔥 PIE CHART */
+new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+        labels: labels,
+        datasets: [{
+            data: counts,
+            backgroundColor: [
+                "#36A2EB",
+                "#FF6384",
+                "#FFCE56",
+                "#4BC0C0"
+            ]
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: { color: "white" }
+            }
+        }
+    }
+});
+
+/* 🔥 BAR CHART */
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Predictions',
+            data: counts,
+            backgroundColor: "#36A2EB"
+        }]
+    },
+    options: commonOptions
+});
+
+/* 🔥 LINE CHART */
+new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+        labels: dates,
+        datasets: [{
+            label: 'Trend',
+            data: values,
+            borderColor: "#00e5ff",
+            backgroundColor: "rgba(0,229,255,0.2)",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: commonOptions
+});
+
+/* 🔄 AUTO REFRESH */
+setTimeout(() => location.reload(), 5000);
+
+</script>
+</body>
+</html>

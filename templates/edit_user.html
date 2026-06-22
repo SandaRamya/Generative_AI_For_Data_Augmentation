@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Brain Tumor Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+<h1>🧠Generative AI for Data Augmentaion in Healthcare Imaging-Brain Tumor Detection</h1>
+
+<nav>
+<a href="/">Home</a>
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+<a href="/admin">Admin</a>
+</nav>
+
+</header>
+
+<div class="main-container">
+
+<div class="form-box">
+
+<h2>✏️ Edit User</h2>
+
+<form method="POST">
+    <input type="text" name="name" value="{{ user.name }}"><br>
+    <input type="text" name="username" value="{{ user.username }}"><br>
+    <input type="text" name="mobile" value="{{ user.mobile }}"><br>
+    <input type="email" name="email" value="{{ user.email }}"><br>
+    
+    <button class="btn">Update User</button>
+</form>
+
+</div>
+</div>
+<footer>
+    <p class="footer-text">
+        Major Project | Generative AI for Healthcare Imaging
+    </p>
+</footer>
+
+</body>
+</html>

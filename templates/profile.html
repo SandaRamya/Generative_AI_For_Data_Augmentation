@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile Update</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🧠 Brain Tumor Detection</h1>
+
+<nav>
+<a href="/">🏠Home</a>
+<a href="/predict">🧠Predict</a>
+<a href="/logout">🚪Logout</a>
+</nav>
+
+</header>
+
+<div class="main-container">
+<div class="form-box">
+
+<h2>👤 Update Profile</h2>
+
+<form method="POST">
+
+<input type="text" name="full_name" value="{{ user.full_name }}" required>
+
+<input type="email" value="{{ user.email }}" readonly>
+
+<input type="text" name="mobile" value="{{ user.mobile }}" required>
+
+<input type="text" name="address" value="{{ user.address }}" required>
+
+<button class="btn">Update Profile</button>
+
+{% if message %}
+<p style="color:green; font-weight:bold; margin-top:10px;">
+    {{ message }}
+</p>
+{% endif %}
+</form>
+
+</div>
+</div>
+
+</body>
+</html>
